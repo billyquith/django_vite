@@ -1,0 +1,35 @@
+{% load vite_spa %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {# Icon must be first - order sensitive #}
+    <link rel ="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+    <title>{% block title %}Vite SPA{% endblock %}</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous"/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    {% if user.is_authenticated %}
+      {% vite_dev_client %}
+      {% vite_asset 'src/main.tsx' %}
+    {% endif %}
+  </head>
+
+  <body>
+      {% if user.is_authenticated %}
+        <div id="request_path" path="{{ path }}" />
+        {# React app root #}
+        <div id="root"></div>
+      {% else %}
+        {# Host projects should override this block with their own login UI. #}
+        {% block login %}
+          <a href="{{ login_url }}?next={{ request.get_full_path }}">Log in</a>
+        {% endblock %}
+      {% endif %}
+  </body>
+</html>
